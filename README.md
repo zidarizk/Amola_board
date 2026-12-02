@@ -3,224 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>السبورة التفاعلية الذكية - دار أهل القرآن</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <title>دار أهل القرآن - السبورة الذكية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background: #0f2c59; color: #fff; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
-        header { background: #081b3a; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #c59b27; box-shadow: 0 4px 15px rgba(0,0,0,0.3); flex-wrap: wrap; gap: 10px; }
-        .logo-area { display: flex; align-items: center; gap: 10px; }
-        .logo-icon { font-size: 24px; background: #c59b27; color: #081b3a; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
-        .logo-text h1 { font-size: 18px; color: #c59b27; font-weight: 900; }
-        .logo-text p { font-size: 11px; color: #e2e8f0; }
-        .top-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-        .btn { background: #c59b27; color: #081b3a; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 5px; font-size: 13px; }
-        .btn:hover { background: #e6b333; transform: translateY(-2px); }
-        .btn-blue { background: #1e3a8a; color: #fff; }
-        .btn-blue:hover { background: #2563eb; }
-        .btn-danger { background: #991b1b; color: #fff; }
-        .btn-danger:hover { background: #b91c1c; }
-        
-        .main-container { display: flex; flex: 1; padding: 10px; gap: 10px; max-width: 1600px; margin: 0 auto; width: 100%; flex-direction: column; }
-        @media(min-width: 900px) { .main-container { flex-direction: row; padding: 15px; gap: 15px; } }
-        
-        .sidebar { width: 100%; background: #13386e; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 12px; border: 2px solid rgba(197, 155, 39, 0.3); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-        @media(min-width: 900px) { .sidebar { width: 320px; } }
-        .sidebar h3 { font-size: 14px; color: #c59b27; border-bottom: 2px solid rgba(197, 155, 39, 0.3); padding-bottom: 5px; margin-bottom: 5px; }
-        
-        .board-section { flex: 1; display: flex; flex-direction: column; gap: 10px; }
-        .board-toolbar { background: #13386e; padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border: 2px solid rgba(197, 155, 39, 0.3); }
-        .tool-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-        
-        .canvas-container { position: relative; flex: 1; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); overflow: hidden; min-height: 400px; display: flex; flex-direction: column; }
-        .quran-header-bar { background: #fcf9f2; color: #0f2c59; padding: 12px; text-align: center; border-bottom: 2px dashed #c59b27; font-family: 'Amiri', serif; font-size: 22px; font-weight: bold; outline: none; }
-        canvas { flex: 1; cursor: crosshair; background: #fff; display: block; width: 100%; height: 100%; touch-action: none; }
-        
-        .stars-box { display: flex; justify-content: space-between; gap: 5px; background: rgba(8, 27, 58, 0.5); padding: 8px; border-radius: 8px; }
-        .star-badge { text-align: center; flex: 1; background: #081b3a; padding: 6px 4px; border-radius: 6px; border: 1px solid #c59b27; cursor: pointer; transition: 0.2s; }
-        .star-badge:hover { transform: scale(1.05); background: #1e3a8a; }
-        .star-badge span { display: block; font-size: 16px; }
-        .star-badge b { font-size: 12px; color: #c59b27; }
-
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; padding: 15px; }
-        .modal-content { background: #13386e; padding: 20px; border-radius: 15px; width: 100%; max-width: 650px; border: 3px solid #c59b27; text-align: center; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.5); max-height: 90vh; overflow-y: auto; }
-        .modal-content h2 { color: #c59b27; margin-bottom: 15px; font-size: 20px; }
-        .question-box { font-family: 'Amiri', serif; font-size: 20px; margin: 15px 0; background: #081b3a; padding: 15px; border-radius: 10px; color: #fff; line-height: 1.6; }
-        .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 15px; }
-        @media(min-width: 600px) { .options-grid { grid-template-columns: 1fr 1fr; } }
-        .option-btn { background: #1e3a8a; color: #fff; border: 2px solid #c59b27; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; text-align: center; }
-        .option-btn:hover { background: #c59b27; color: #081b3a; transform: scale(1.02); }
-        
-        .timer-display { font-size: 16px; font-weight: bold; background: #081b3a; padding: 5px 12px; border-radius: 8px; border: 1px solid #c59b27; color: #c59b27; }
+        body { background: #0f2c59; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+        header { background: #081b3a; padding: 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #c59b27; flex-wrap: wrap; gap: 8px; }
+        h1 { font-size: 18px; color: #c59b27; }
+        .btn { background: #c59b27; color: #081b3a; border: none; padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .btn:hover { background: #e6b333; }
+        .container { flex: 1; display: flex; flex-direction: column; padding: 10px; gap: 10px; max-width: 1200px; margin: 0 auto; width: 100%; }
+        @media(min-width: 768px) { .container { flex-direction: row; } }
+        .sidebar { background: #13386e; padding: 12px; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; width: 100%; }
+        @media(min-width: 768px) { .sidebar { width: 280px; } }
+        .board-box { flex: 1; background: #fff; border-radius: 10px; display: flex; flex-direction: column; min-height: 400px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .board-header { background: #fcf9f2; color: #0f2c59; padding: 10px; text-align: center; font-weight: bold; font-size: 20px; border-bottom: 2px dashed #c59b27; outline: none; }
+        canvas { flex: 1; background: #fff; cursor: crosshair; width: 100%; height: 100%; touch-action: none; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 999; justify-content: center; align-items: center; padding: 15px; }
+        .modal-content { background: #13386e; padding: 20px; border-radius: 12px; width: 100%; max-width: 500px; border: 2px solid #c59b27; text-align: center; }
+        .opt-btn { background: #1e3a8a; color: #fff; border: 2px solid #c59b27; padding: 12px; border-radius: 8px; width: 100%; margin-top: 8px; font-weight: bold; cursor: pointer; }
+        .opt-btn:hover { background: #c59b27; color: #081b3a; }
     </style>
 </head>
 <body>
-
     <header>
-        <div class="logo-area">
-            <div class="logo-icon">اقرأ</div>
-            <div class="logo-text">
-                <h1>دار أهل القرآن</h1>
-                <p>السبورة الذكية وتفاعل الأطفال</p>
-            </div>
-        </div>
-        <div class="top-controls">
-            <div class="timer-display" id="timerDisplay">10:00</div>
-            <button class="btn btn-blue" onclick="startTimer()">بدء المؤقت</button>
-            <button class="btn btn-danger" onclick="resetTimer()">إيقاف</button>
+        <h1>دار أهل القرآن - السبورة التفاعلية</h1>
+        <div>
             <button class="btn" onclick="playBell()">🔔 جرس</button>
             <button class="btn" onclick="playApplause()">👏 تصفيق</button>
-            <button class="btn btn-blue" onclick="openGameModal()">🎮 المسابقات والألعاب</button>
+            <button class="btn" style="background:#1e3a8a; color:#fff;" onclick="openGame()">🎮 المسابقات</button>
         </div>
     </header>
 
-    <div class="main-container">
+    <div class="container">
         <div class="sidebar">
-            <h3>⭐ نجوم التحفيز</h3>
-            <div class="stars-box">
-                <div class="star-badge" onclick="awardStar('الحفظ')">
-                    <span>🌟</span><b id="starHifz">0</b><p style="font-size:9px;">حفظ</p>
-                </div>
-                <div class="star-badge" onclick="awardStar('التجويد')">
-                    <span>🎖️</span><b id="starTajweed">0</b><p style="font-size:9px;">تجويد</p>
-                </div>
-                <div class="star-badge" onclick="awardStar('الأدب')">
-                    <span>🏆</span><b id="starAdab">0</b><p style="font-size:9px;">أدب</p>
-                </div>
-            </div>
-
-            <h3>📖 نور البيان والقرآن</h3>
-            <div style="display:flex; flex-direction:column; gap:6px;">
-                <button class="btn btn-blue" style="justify-content:center;" onclick="setBoardText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ')">البسملة الكريمة</button>
-                <button class="btn btn-blue" style="justify-content:center;" onclick="setBoardText('أَبَ تَثَ جَحَ خَدَرَ زَشَ صَضَ طَظَ')">حروف الهجاء بالحركات</button>
-                <button class="btn btn-blue" style="justify-content:center;" onclick="setBoardText('بَا بُو بِى - تَ تُو تِي')">حروف المد الثلاثة</button>
-                <button class="btn btn-blue" style="justify-content:center;" onclick="setBoardText('بً بٍ بٌ - أَبْ - رَبَّ')">التنوين والسكون والشدة</button>
-            </div>
-
-            <h3>🎨 خلفيات السبورة</h3>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-                <button class="btn" style="justify-content:center; background:#fff; color:#333;" onclick="setBoardBg('#fff')">بيضاء</button>
-                <button class="btn" style="justify-content:center; background:#f0fdf4; color:#166534;" onclick="setBoardBg('#f0fdf4')">تخطيط</button>
-            </div>
-            
-            <button class="btn btn-danger" style="margin-top:5px; justify-content:center;" onclick="clearCanvas()">مسح السبورة بالكامل</button>
+            <h3 style="color:#c59b27; font-size:14px;">أدوات سريعة</h3>
+            <button class="btn" onclick="setText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ')">البسملة</button>
+            <button class="btn" onclick="setText('أَبَ تَثَ جَحَ خَدَرَ زَشَ')">حروف الهجاء</button>
+            <button class="btn" onclick="setText('بَا بُو بِى - تَ تُو تِي')">حروف المد</button>
+            <button class="btn" style="background:#991b1b; color:#fff; margin-top:auto;" onclick="clearBoard()">مسح السبورة</button>
         </div>
 
-        <div class="board-section">
-            <div class="board-toolbar">
-                <div class="tool-group">
-                    <label style="font-size:12px; font-weight:bold;">اللون:</label>
-                    <input type="color" id="colorPicker" value="#0f2c59" style="width:30px; height:30px; border:none; border-radius:50%; cursor:pointer; background:none;">
-                    <label style="font-size:12px; font-weight:bold; margin-right:5px;">السُمك:</label>
-                    <input type="range" id="brushSize" min="2" max="20" value="4" style="cursor:pointer; width:80px;">
-                </div>
-                <div class="tool-group">
-                    <button class="btn btn-blue" id="penBtn" onclick="setTool('pen')">قلم</button>
-                    <button class="btn" id="eraserBtn" onclick="setTool('eraser')">ممحاة</button>
-                </div>
-            </div>
-
-            <div class="canvas-container" id="canvasContainer">
-                <div class="quran-header-bar" contenteditable="true" spellcheck="false">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ - اكتب الآيات هنا للشرح</div>
-                <canvas id="whiteboard"></canvas>
-            </div>
+        <div class="board-box">
+            <div class="board-header" contenteditable="true">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <canvas id="board"></canvas>
         </div>
     </div>
 
-    <!-- Modal الألعاب والتفاعلات -->
+    <!-- نافذة المسابقات -->
     <div class="modal" id="gameModal">
         <div class="modal-content">
-            <h2 id="gameTitle">🎮 ألعاب ومسابقات دار أهل القرآن التفاعلية</h2>
-            <div id="gameBody">
-                <p style="margin-bottom:15px; font-size:15px;">اختر المسابقة لبدء التحدي التفاعلي مع الطلاب:</p>
-                <div style="display:flex; flex-direction:column; gap:10px;">
-                    <button class="option-btn" onclick="startQuiz('quran')">📖 مسابقة القرآن الكريم وجزء عمّ</button>
-                    <button class="option-btn" onclick="startQuiz('noor')">✍️ مسابقة نور البيان (حركات ومدود)</button>
-                    <button class="option-btn" onclick="startQuiz('sunnah')">⭐ مسابقة السنة النبوية والآداب</button>
+            <h2 style="color:#c59b27; margin-bottom:12px;" id="qTitle">مسابقة القرآن الكريم</h2>
+            <div id="qBody">
+                <p style="margin-bottom:15px; font-size:16px;" id="questionText">ما هي السورة التي تبدأ باسم فكهاني؟</p>
+                <div id="optionsArea">
+                    <button class="opt-btn" onclick="answer(0)">سورة التين</button>
+                    <button class="opt-btn" onclick="answer(1)">سورة العصر</button>
                 </div>
             </div>
-            <button class="btn btn-danger" style="margin-top:15px; width:100%; justify-content:center;" onclick="closeGameModal()">إغلاق النافذة</button>
+            <button class="btn" style="background:#991b1b; color:#fff; width:100%; margin-top:15px;" onclick="closeGame()">إغلاق</button>
         </div>
     </div>
 
     <script>
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-        function playTone(freq, type, duration) {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = type;
+        function beep(freq, time) {
+            if(audioCtx.state === 'suspended') audioCtx.resume();
+            let osc = audioCtx.createOscillator();
+            let g = audioCtx.createGain();
             osc.frequency.value = freq;
-            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + duration);
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + time);
         }
+        function playBell() { beep(880, 0.5); setTimeout(() => beep(1320, 0.6), 200); }
+        function playApplause() { for(let i=0; i<10; i++) setTimeout(() => beep(200 + i*50, 0.1), i*40); }
 
-        function playBell() {
-            playTone(880, 'sine', 0.8);
-            setTimeout(() => playTone(1320, 'sine', 1.0), 200);
-        }
-
-        function playApplause() {
-            for (let i = 0; i < 15; i++) {
-                setTimeout(() => {
-                    playTone(150 + Math.random() * 400, 'triangle', 0.1);
-                }, i * 50);
-            }
-        }
-
-        function playSuccess() {
-            playTone(523.25, 'sine', 0.15);
-            setTimeout(() => playTone(659.25, 'sine', 0.15), 150);
-            setTimeout(() => playTone(783.99, 'sine', 0.3), 300);
-        }
-
-        function playWrong() {
-            playTone(200, 'sawtooth', 0.3);
-            setTimeout(() => playTone(150, 'sawtooth', 0.4), 150);
-        }
-
-        const canvas = document.getElementById('whiteboard');
+        const canvas = document.getElementById('board');
         const ctx = canvas.getContext('2d');
-        let painting = false;
-        let currentTool = 'pen';
+        let drawing = false;
 
-        function resizeCanvas() {
-            const container = document.getElementById('canvasContainer');
-            const header = document.querySelector('.quran-header-bar');
-            canvas.width = container.clientWidth;
-            canvas.height = container.clientHeight - header.offsetHeight;
+        function resize() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight - 50;
         }
-        window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('load', resizeCanvas);
+        window.addEventListener('resize', resize);
+        window.onload = resize;
 
-        canvas.addEventListener('mousedown', startPosition);
-        canvas.addEventListener('mouseup', endPosition);
+        canvas.addEventListener('mousedown', () => drawing = true);
+        canvas.addEventListener('mouseup', () => { drawing = false; ctx.beginPath(); });
         canvas.addEventListener('mousemove', draw);
-        canvas.addEventListener('touchstart', (e) => { startPosition(e.touches[0]); e.preventDefault(); }, {passive: false});
-        canvas.addEventListener('touchend', endPosition);
-        canvas.addEventListener('touchmove', (e) => { draw(e.touches[0]); e.preventDefault(); }, {passive: false});
+        canvas.addEventListener('touchstart', (e) => { drawing = true; draw(e.touches[0]); e.preventDefault(); }, {passive:false});
+        canvas.addEventListener('touchend', () => { drawing = false; ctx.beginPath(); });
+        canvas.addEventListener('touchmove', (e) => { draw(e.touches[0]); e.preventDefault(); }, {passive:false});
 
-        function startPosition(e) {
-            painting = true;
-            draw(e);
-        }
-        function endPosition() {
-            painting = false;
-            ctx.beginPath();
-        }
         function draw(e) {
-            if (!painting) return;
-            const rect = canvas.getBoundingClientRect();
-            ctx.lineWidth = document.getElementById('brushSize').value;
+            if(!drawing) return;
+            const r = canvas.getBoundingClientRect();
+            ctx.lineWidth = 4;
             ctx.lineCap = 'round';
-            ctx.strokeStyle = currentTool === 'eraser' ? '#ffffff' : document.getElementById('colorPicker').value;
-
-            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.strokeStyle = '#0f2c59';
+            ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
             ctx.stroke();
             ctx.beginPath();
-            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top
+            ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+        }
+
+        function clearBoard() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+        function setText(t) { document.querySelector('.board-header').innerText = t; }
+
+        let qIndex = 0;
+        const questions = [
+            { q: "ما هي السورة التي تبدأ باسم فكهاني (التين والزيتون)؟", opts: ["سورة التين", "سورة العصر"], ans: 0 },
+            { q: "كم عدد سور القرآن الكريم؟", opts: ["114 سورة", "100 سورة"], ans: 0 },
+            { q: "بأي يد نبدأ طعامنا وشرابنا؟", opts: ["اليد اليمنى", "اليد اليسرى"], ans: 0 }
+        ];
+
+        function openGame() {
+            qIndex = 0;
+            loadQ();
+            document.getElementById('gameModal').style.display = 'flex';
+        }
+        function closeGame() { document.getElementById('gameModal').style.display = 'none'; }
+
+        function loadQ() {
+            if(qIndex >= questions.length) {
+                document.getElementById('qBody').innerHTML = `<h3 style="color:#4ade80; margin:15px;">🎉 أحسنت يا بطل أنهيت المسابقة!</h3><button class="opt-btn" onclick="openGame()">إعادة المسابقة</button>`;
+                playApplause();
+                return;
+            }
+            let cur = questions[qIndex];
+            document.getElementById('questionText').innerText = cur.q;
+            let html = '';
+            cur.opts.forEach((o, i) => {
+                html += `<button class="opt-btn" onclick="answer(${i}, ${cur.ans})">${o}</button>`;
+            });
+            document.getElementById('optionsArea').innerHTML = html;
+        }
+
+        function answer(selected, correct) {
+            if(selected === correct) {
+                playApplause();
+                alert("إجابة صحيحة يا بطل! 🌟");
+                qIndex++;
+                loadQ();
+            } else {
+                beep(200, 0.3);
+                alert("حاول مرة أخرى يا بطل! 💪");
+            }
+        }
+    </script>
+</body>
+</html>
